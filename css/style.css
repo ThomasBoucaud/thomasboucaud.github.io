@@ -1,0 +1,2517 @@
+/* ==========================================================================
+   VARIABLES & IDENTITÉ VISUELLE (JET SET RADIO — DOMINANCE ROUGE #BC002C)
+   ========================================================================== */
+:root {
+  --bg-dark: #111111;
+  --bg-panel: #191919;
+  --accent-red: #bc002c;
+  --accent-red-bright: #e00034;
+  --accent-white: #ffffff;
+  /* Touches street & cel-shading Jet Set Radio (accent secondaire) */
+  --jsr-lime: #d4ff00;
+  --jsr-cyan: #00e5ff;
+  --text-muted: #b0b0b0;
+  --header-height: 82px;
+
+  /* Textures locales avec couleurs de secours */
+  --pattern-red: var(--accent-red) url("../media/BG/bg_galerie.png") repeat;
+  --pattern-header: var(--bg-dark) url("../media/BG/bg_header.png") repeat;
+  --pattern-accueil-dark: var(--bg-dark) url("../media/BG/bg_acceuil.png") center / cover no-repeat;
+  /* Fond du bandeau titre Galerie : media/BG/bg_header.png en mosaïque */
+  --pattern-galerie-banner: var(--bg-dark) url("../media/BG/bg_header.png") repeat;
+  /* Fond de la section Contact : media/BG/bg_contact.png en mosaïque animée */
+  --pattern-contact: var(--bg-dark) url("../media/BG/bg_contact.png") repeat;
+
+  /* Polices : Changa One pour les gros titres graffiti, Carter One pour les tags/boutons, Changa pour le texte */
+  --font-hero-title: 'Changa One', Impact, 'Arial Black', sans-serif;
+  --font-display: 'Carter One', Impact, 'Arial Black', sans-serif;
+  --font-body: 'Changa', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--accent-white);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(rgba(188, 0, 44, 0.28) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+body.lightbox-open,
+body.about-modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ==========================================================================
+   CURSEUR PERSONNALISÉ BOMBONNE DE SPRAY / TAG & TRAÎNÉE PEINTURE ROUGE
+   ========================================================================== */
+@media (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+#cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  border: 3px solid var(--bg-dark);
+  box-shadow: 0 0 0 2px var(--accent-white);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.14s ease, height 0.14s ease, background-color 0.14s ease, transform 0.14s ease, opacity 0.14s ease;
+  opacity: 0;
+}
+
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot.is-hover {
+  width: 26px;
+  height: 26px;
+  background-color: var(--jsr-lime);
+  border-color: var(--bg-dark);
+  box-shadow: 0 0 0 2px var(--accent-red);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+body.lightbox-open .cursor-dot,
+body.lightbox-open #cursor-trail {
+  opacity: 0 !important;
+}
+
+@media (pointer: coarse) {
+  #cursor-trail,
+  .cursor-dot {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADER FIXE & PIRATE RADIO JSR
+   ========================================================================== */
+@keyframes headerBgPanUp {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 0px -512px;
+  }
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--pattern-header);
+  background-repeat: repeat;
+  animation: headerBgPanUp 45s linear infinite;
+  border-bottom: 4px solid var(--bg-dark);
+  box-shadow: 0 4px 0 var(--accent-red);
+  z-index: 1000;
+}
+
+/* Bande caution rouge/noire avec liseré jaune discret sous le header */
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent-red),
+    var(--accent-red) 14px,
+    var(--bg-dark) 14px,
+    var(--bg-dark) 26px
+  );
+  border-bottom: 2px solid var(--jsr-lime);
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Gauche : Logo brut (sans case) & Identité --- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+}
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(2px 2px 0 var(--bg-dark));
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.logo-fallback {
+  font-family: var(--font-hero-title);
+  font-size: 2rem;
+  color: var(--accent-red);
+  -webkit-text-stroke: 1.5px var(--accent-white);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.brand-firstname {
+  font-family: var(--font-hero-title);
+  font-size: 1.38rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-white);
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.brand-lastname {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+/* --- Centre : Bouton Musique Pirate Radio JSR (Note + Égaliseur + Play/Pause) --- */
+.audio-wrapper {
+  justify-self: center;
+}
+
+.audio-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background-color: var(--bg-dark);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--accent-red);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.audio-btn:hover {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+  transform: rotate(1.5deg) scale(1.04);
+}
+
+.audio-btn.is-playing {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+}
+
+.audio-btn.is-playing:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 5px 5px 0 var(--accent-red);
+}
+
+.audio-btn-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jsr-radio-label {
+  font-family: var(--font-hero-title);
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Mini égaliseur animé style Boombox JSR */
+.jsr-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 16px;
+}
+
+.jsr-eq span {
+  display: block;
+  width: 3.5px;
+  height: 5px;
+  background-color: currentColor;
+  border-radius: 1px;
+  transition: height 0.15s ease;
+}
+
+.audio-btn.is-playing .jsr-eq span:nth-child(1) {
+  animation: jsrEqBar 0.45s infinite alternate ease-in-out;
+}
+.audio-btn.is-playing .jsr-eq span:nth-child(2) {
+  animation: jsrEqBar 0.35s 0.12s infinite alternate ease-in-out;
+}
+.audio-btn.is-playing .jsr-eq span:nth-child(3) {
+  animation: jsrEqBar 0.5s 0.2s infinite alternate ease-in-out;
+}
+.audio-btn.is-playing .jsr-eq span:nth-child(4) {
+  animation: jsrEqBar 0.38s 0.08s infinite alternate ease-in-out;
+}
+
+@keyframes jsrEqBar {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+.icon-note,
+.icon-play,
+.icon-pause {
+  flex-shrink: 0;
+}
+
+.icon-pause {
+  display: none;
+}
+
+.audio-btn.is-playing .icon-play {
+  display: none;
+}
+
+.audio-btn.is-playing .icon-pause {
+  display: block;
+}
+
+.audio-btn.is-playing .icon-note {
+  animation: noteBounce 0.5s infinite alternate ease-in-out;
+}
+
+@keyframes noteBounce {
+  0% { transform: translateY(0) rotate(-8deg); }
+  100% { transform: translateY(-3px) rotate(8deg); }
+}
+
+/* --- Droite : Navigation style Autocollants Cel-Shading (Rouge dominant) --- */
+.main-nav {
+  justify-self: end;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 12px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-white);
+  background-color: rgba(17, 17, 17, 0.88);
+  border: 2.5px solid var(--accent-white);
+  border-radius: 5px;
+  transform: rotate(-1deg);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-link span {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent-white);
+  background-color: var(--accent-red);
+  padding: 0 5px;
+  border-radius: 3px;
+}
+
+.nav-link:hover {
+  border-color: var(--accent-red);
+  box-shadow: 3px 3px 0 var(--accent-red);
+  transform: rotate(1.5deg) translateY(-2px);
+}
+
+.nav-link.active {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  transform: rotate(-2deg) translate(-1px, -2px);
+}
+
+.nav-link.active span {
+  color: var(--bg-dark);
+  background-color: var(--jsr-lime);
+}
+
+/* --- Bouton Menu Mobile --- */
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--jsr-lime);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 18px;
+}
+
+.menu-bars span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--accent-white);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   STRUCTURE GÉNÉRALE DES SECTIONS & SÉPARATEUR TRAIT BLANC + LOSANGE 45°
+   ========================================================================== */
+main {
+  padding-top: var(--header-height);
+}
+
+.page-section {
+  min-height: calc(100vh - var(--header-height));
+  scroll-margin-top: var(--header-height);
+  position: relative;
+}
+
+/* Séparateur trait moyen #FFFFFF avec un carré à 45° au centre :
+   - un poil plus grand que le curseur (curseur = 16px, losange = 22px)
+   - contenu rouge (#bc002c)
+   - contour blanc (#ffffff)
+   - 2ème contour #111111
+   - dernier contour jaune (#d4ff00) */
+.section-diamond-divider {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  background-color: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.section-diamond-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  background-color: #ffffff;
+}
+
+.divider-diamond {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  background-color: var(--accent-red);
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 3px #111111,
+    0 0 0 5.5px var(--jsr-lime);
+  transform: rotate(45deg);
+  z-index: 2;
+}
+
+/* Bandeau ruban style ruban adhésif / tag Shibuya (Rouge principal + ombre jaune) */
+.jsr-tape-strip {
+  display: inline-block;
+  padding: 4px 16px;
+  background-color: var(--accent-red);
+  color: var(--accent-white);
+  border: 2.5px solid var(--accent-white);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   SECTION 1 : ACCUEIL (Vidéo Demoreel + Cel-Shading & Graffiti JSR Rouge)
+   ========================================================================== */
+.section-accueil {
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  min-height: 520px;
+  padding: 28px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+  filter: contrast(1.1) saturate(1.12);
+}
+
+/* Voile sombre + trame halftone de légers points jaunes par-dessus la demoreel */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(17, 17, 17, 0.88) 0%,
+      rgba(17, 17, 17, 0.7) 48%,
+      rgba(17, 17, 17, 0.32) 100%
+    ),
+    radial-gradient(rgba(212, 255, 0, 0.16) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 14px 14px;
+}
+
+/* Éclaboussure graffiti rouge derrière le texte */
+.jsr-bg-splatter {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-splatter {
+  left: -30px;
+  top: 6%;
+  width: min(520px, 65vw);
+  height: auto;
+  fill: rgba(188, 0, 44, 0.42);
+  transform: rotate(-12deg);
+}
+
+/* Découpe silhouette avec contour sticker Cel-Shading (sans jaune) */
+.hero-silhouette-cutout {
+  position: absolute;
+  right: 2vw;
+  bottom: 0;
+  height: 92%;
+  max-height: 780px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-silhouette-img {
+  height: 100%;
+  width: auto;
+  max-width: 44vw;
+  object-fit: contain;
+  object-position: bottom right;
+  filter:
+    drop-shadow(-4px 0 0 var(--bg-dark))
+    drop-shadow(-8px 0 0 var(--accent-white))
+    drop-shadow(8px 4px 0 var(--jsr-lime));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 860px;
+  margin-left: clamp(0px, 3.5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: var(--accent-red);
+  color: var(--accent-white);
+  border: 2.5px solid var(--accent-white);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.96;
+  text-transform: uppercase;
+  margin-top: 2px;
+  max-width: 100%;
+  transform: rotate(-1deg);
+}
+
+/* Gros titre Prénom en Changa One avec effet graffiti Cel-Shading (sans jaune dans l'ombre portée) */
+.hero-firstname {
+  font-family: var(--font-hero-title);
+  font-size: clamp(2.9rem, 6.4vw, 5.6rem);
+  color: var(--accent-white);
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 2px var(--bg-dark);
+  paint-order: stroke fill;
+  text-shadow:
+    4px 4px 0 var(--bg-dark),
+    8px 8px 0 var(--accent-red);
+}
+
+/* Nom complet en Changa One avec contour cel-shading */
+.hero-lastname {
+  font-family: var(--font-hero-title);
+  font-size: clamp(1.25rem, 3.35vw, 3.1rem);
+  color: var(--accent-white);
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.5px var(--bg-dark);
+  paint-order: stroke fill;
+  text-shadow:
+    3px 3px 0 var(--bg-dark),
+    7px 7px 0 var(--accent-red);
+}
+
+/* Rôle : Texte #bc002c dans un cadre utilisant bg_acceuil.png + bordure Cel-Shading */
+.hero-role {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 7px 22px;
+  background: var(--pattern-accueil-dark);
+  border: 3px solid var(--accent-red);
+  border-radius: 6px;
+  transform: rotate(1.2deg);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+}
+
+.hero-role span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.85rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  text-shadow: 2px 2px 0 var(--bg-dark);
+}
+
+.hero-pitch {
+  max-width: 580px;
+  margin-top: 4px;
+  padding: 12px 18px;
+  border-left: 5px solid var(--accent-red);
+  background: rgba(17, 17, 17, 0.85);
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+  border-right: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.22vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent-white);
+  box-shadow: 5px 5px 0 var(--bg-dark);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 24px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hero-cta-primary {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  transform: rotate(-1.5deg);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+}
+
+.hero-cta-primary:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 6px 6px 0 var(--accent-red);
+  transform: rotate(1.5deg) scale(1.05);
+}
+
+.hero-cta-secondary {
+  background: var(--pattern-accueil-dark);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  transform: rotate(1.2deg);
+  box-shadow: 5px 5px 0 var(--accent-red);
+}
+
+.hero-cta-secondary:hover {
+  background: var(--pattern-red);
+  border-color: var(--jsr-lime);
+  box-shadow: 6px 6px 0 var(--jsr-lime);
+  transform: rotate(-1.5deg) scale(1.05);
+}
+
+/* ==========================================================================
+   SECTION 2 : GALERIE (Fond #8b0000 + double mosaïque animée haut-gauche & haut-droit)
+   ========================================================================== */
+@keyframes galerieBgPanTopLeft {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: -512px -512px;
+  }
+}
+
+@keyframes galerieBgPanTopRight {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 512px -512px;
+  }
+}
+
+.section-galerie {
+  background-color: #8b0000;
+  padding: 0 0 96px;
+  overflow-x: clip;
+}
+
+/* Couche 1 : media/BG/bg_galerie_1.png en mosaïque, défilement lent diagonalement vers le haut gauche */
+.section-galerie::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../media/BG/bg_galerie_1.png");
+  background-repeat: repeat;
+  animation: galerieBgPanTopLeft 95s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Couche 2 par-dessus : media/BG/bg_galerie_2.png en mosaïque, défilement lent diagonalement vers le haut droit */
+.section-galerie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../media/BG/bg_galerie_2.png");
+  background-repeat: repeat;
+  animation: galerieBgPanTopRight 80s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cadre pleine largeur pour le titre Galerie (fond media/BG/bg_header.png en mosaïque animée) */
+.galerie-banner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: var(--pattern-galerie-banner);
+  background-repeat: repeat;
+  animation: headerBgPanUp 45s linear infinite;
+  border-bottom: 5px solid var(--bg-dark);
+  box-shadow: 0 5px 0 var(--accent-red);
+  padding: 36px 24px 42px;
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.galerie-banner-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.galerie-intro {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent-white);
+  text-align: center;
+  max-width: 780px;
+  text-shadow: 2px 2px 0 var(--bg-dark);
+}
+
+/* Empilement vertical des blocs projets l'un sous l'autre */
+.projects-stack {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ==========================================================================
+   BLOC PROJET INDIVIDUEL + ANIMATION D'APPARITION AU SCROLL (EASE-OUT)
+   ========================================================================== */
+.project-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "title media"
+    "text  media";
+  column-gap: clamp(28px, 4vw, 64px);
+  row-gap: 24px;
+  align-items: start;
+}
+
+/* Animation d'apparition au défilement :
+   - Le carrousel (.project-media-column) arrive de la gauche (-110px) jusqu'à son emplacement
+   - Le reste (.project-title-wrap et .project-text-column) arrive de la droite (+110px) jusqu'à son emplacement
+   - Effet ease-out fluide */
+.project-block .project-media-column {
+  opacity: 0;
+  transform: translateX(-110px);
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.75s ease-out;
+  will-change: transform, opacity;
+}
+
+.project-block .project-title-wrap,
+.project-block .project-text-column {
+  opacity: 0;
+  transform: translateX(110px);
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.75s ease-out;
+  will-change: transform, opacity;
+}
+
+.project-block .project-text-column {
+  transition-delay: 0.08s;
+}
+
+.project-block.is-revealed .project-media-column,
+.project-block.is-revealed .project-title-wrap,
+.project-block.is-revealed .project-text-column {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Gros Titre du projet en Changa One + Badge Tag --- */
+.project-title-wrap {
+  grid-area: title;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.project-tag-number {
+  display: inline-block;
+  padding: 2px 12px;
+  background-color: var(--accent-red);
+  color: var(--accent-white);
+  border: 2px solid var(--accent-white);
+  border-radius: 4px;
+  font-family: var(--font-hero-title);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--bg-dark);
+}
+
+/* Titre du projet sans ombre jaune */
+.project-title {
+  font-family: var(--font-hero-title);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-white);
+  -webkit-text-stroke: 2px var(--bg-dark);
+  paint-order: stroke fill;
+  transform: rotate(-1deg);
+  text-shadow:
+    4px 4px 0 var(--bg-dark),
+    8px 8px 0 var(--accent-red);
+}
+
+/* --- Colonne Gauche : Description du projet + Logiciels utilisés --- */
+.project-text-column {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 12px;
+}
+
+/* Bloc DESCRIPTION DU PROJET style sticker cel-shading */
+.project-chapter {
+  background: rgba(17, 17, 17, 0.94);
+  border: 3px solid var(--bg-dark);
+  outline: 2.5px solid var(--accent-white);
+  border-radius: 8px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 8px 8px 0 var(--bg-dark), 12px 12px 0 var(--accent-red);
+}
+
+/* Titre "DESCRIPTION DU PROJET" en majuscule et rouge #bc002c -> cadre avec bg_acceuil.png en fond */
+.project-chapter-title {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 16px;
+  background: var(--pattern-accueil-dark);
+  border: 2.5px solid var(--accent-red);
+  border-radius: 5px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+}
+
+.project-chapter-title span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+.project-description {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--accent-white);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-description p {
+  margin: 0;
+}
+
+.project-bullet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-bullet-list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.project-bullet-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-red);
+  font-weight: 800;
+}
+
+/* Encadré Logiciels utilisés (icônes brutes telles quelles, sans cadre individuel) */
+.project-software-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+  background: var(--pattern-accueil-dark);
+  border: 3px solid var(--accent-white);
+  border-radius: 8px;
+  box-shadow: 7px 7px 0 var(--bg-dark), 11px 11px 0 var(--accent-red);
+}
+
+/* Texte #bc002c sur fond bg_acceuil.png */
+.software-box-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+.software-icons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.software-icon-raw {
+  height: 44px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(2px 2px 0 var(--bg-dark));
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.software-icon-raw:hover {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+/* --- Séparateur Lignes de Vitesse (Speed Lines) en #FFFFFF --- */
+.speed-lines-divider {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.project-block:last-child .speed-lines-divider {
+  display: none;
+}
+
+.speed-line {
+  display: block;
+  height: 2px;
+  transform: skewX(-35deg);
+}
+
+.speed-line-1 {
+  width: 96%;
+  margin-left: 0;
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 65%, rgba(255, 255, 255, 0.35) 88%, transparent 100%);
+}
+
+.speed-line-2 {
+  width: 78%;
+  margin-left: 18%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #FFFFFF 18%, #FFFFFF 72%, transparent 100%);
+}
+
+.speed-line-3 {
+  width: 100%;
+  margin-left: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FFFFFF 0px,
+    #FFFFFF 54px,
+    transparent 54px,
+    transparent 68px,
+    #FFFFFF 68px,
+    #FFFFFF 124px,
+    transparent 124px,
+    transparent 136px,
+    var(--bg-dark) 136px,
+    var(--bg-dark) 144px,
+    transparent 144px,
+    transparent 158px
+  );
+  opacity: 0.95;
+}
+
+.speed-line-4 {
+  width: 86%;
+  margin-left: 6%;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent 0%, #FFFFFF 24%, #FFFFFF 82%, transparent 100%);
+}
+
+.speed-line-5 {
+  width: 68%;
+  margin-left: 28%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #FFFFFF 35%, rgba(255, 255, 255, 0.8) 70%, transparent 100%);
+}
+
+/* --- Colonne Droite : Carrousel d'images fixe (sticky) --- */
+.project-media-column {
+  grid-area: media;
+  position: relative;
+  height: 100%;
+}
+
+.project-media-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+}
+
+.carousel-card {
+  position: relative;
+  background-color: var(--bg-panel);
+  border: 4px solid var(--bg-dark);
+  outline: 3px solid var(--accent-white);
+  border-radius: 10px;
+  box-shadow: 10px 10px 0 var(--bg-dark), 14px 14px 0 var(--accent-red);
+  overflow: hidden;
+}
+
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #0b0b0b;
+  overflow: hidden;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+  cursor: zoom-in;
+}
+
+@media (pointer: fine) {
+  .carousel-slide {
+    cursor: none;
+  }
+}
+
+.carousel-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.carousel-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.carousel-slide:hover .carousel-media {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   ANIMATION CHANGEMENT DE CHAÎNE TV / GLITCH RAPIDE
+   ========================================================================== */
+.tv-glitch-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tv-static-noise {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0.28) 2px,
+      rgba(17, 17, 17, 0.72) 2px,
+      rgba(17, 17, 17, 0.72) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(188, 0, 44, 0.45) 0px,
+      rgba(255, 255, 255, 0.3) 3px,
+      rgba(212, 255, 0, 0.25) 6px,
+      transparent 9px
+    );
+  mix-blend-mode: hard-light;
+  animation: tvStaticAnim 0.26s steps(4, end) forwards;
+}
+
+@keyframes tvStaticAnim {
+  0% {
+    opacity: 1;
+    transform: translate3d(-12px, 0, 0) scaleY(1.08);
+    filter: contrast(2.2) brightness(1.5);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(14px, -4px, 0) skewX(8deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(-8px, 3px, 0) skewX(-6deg);
+  }
+  75% {
+    opacity: 0.45;
+    transform: translate3d(6px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tv-beam-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  background-color: var(--accent-red);
+  box-shadow: 0 0 18px 4px #ffffff, 0 0 28px 8px var(--jsr-lime);
+  animation: tvBeamFlash 0.24s ease-out forwards;
+}
+
+@keyframes tvBeamFlash {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1.05) scaleY(2.2);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-35%) scaleX(1) scaleY(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.95) scaleY(0.1);
+  }
+}
+
+.tv-glitch-bar {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  background: linear-gradient(90deg, rgba(188, 0, 44, 0.9), rgba(255, 255, 255, 0.9), rgba(212, 255, 0, 0.7));
+  mix-blend-mode: screen;
+  animation: tvBarJitter 0.25s steps(3, end) forwards;
+}
+
+@keyframes tvBarJitter {
+  0% {
+    opacity: 0.95;
+    transform: translateX(var(--gx1, -18px));
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(var(--gx2, 22px));
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+/* Petites flèches gauche et droite sur le carrousel style Cel-Shading */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark);
+  color: var(--accent-white);
+  border: 2.5px solid var(--accent-white);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--accent-red);
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.carousel-prev {
+  left: 12px;
+}
+
+.carousel-next {
+  right: 12px;
+}
+
+.carousel-arrow:hover {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Barre inférieure du carrousel */
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--pattern-accueil-dark);
+  border-top: 3px solid var(--accent-white);
+}
+
+/* Compteur en texte #bc002c sur fond bg_acceuil.png */
+.carousel-counter-badge {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 22px;
+  height: 9px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border: 2px solid var(--bg-dark);
+  outline: 1.5px solid var(--accent-white);
+  border-radius: 3px;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.carousel-dot.is-active {
+  width: 34px;
+  background-color: var(--accent-red);
+  outline-color: var(--accent-white);
+}
+
+/* ==========================================================================
+   MODALE PLEIN ÉCRAN + LOUPE WIREFRAME + CONTRÔLES VIDÉO STYLE YOUTUBE
+   ========================================================================== */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.96);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+  user-select: none;
+}
+
+.lightbox-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.lightbox-media-render,
+.lightbox-media-wireframe {
+  position: absolute;
+  max-width: 86vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+}
+
+.lightbox-media-render {
+  z-index: 1;
+}
+
+.lightbox-media-wireframe {
+  z-index: 2;
+  clip-path: circle(0px at 50% 50%);
+  -webkit-clip-path: circle(0px at 50% 50%);
+}
+
+/* Anneau visuel autour du cercle de révélation wireframe */
+.wireframe-lens-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 3.5px solid var(--accent-red);
+  box-shadow: 0 0 0 2.5px var(--bg-dark), inset 0 0 18px rgba(188, 0, 44, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.wireframe-lens-ring.is-active {
+  opacity: 1;
+}
+
+.wireframe-lens-tag {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  background: var(--accent-red);
+  border: 2px solid var(--accent-white);
+  border-radius: 4px;
+  color: var(--accent-white);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Barre de contrôle vidéo style YouTube en plein écran */
+.lightbox-video-controls {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(760px, 88vw);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  background: rgba(17, 17, 17, 0.95);
+  border: 3px solid var(--accent-white);
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--accent-red);
+}
+
+.yt-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--accent-white);
+  background: var(--accent-red);
+  border: 2px solid var(--accent-white);
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.yt-play-btn:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+}
+
+.yt-timeline-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.yt-timeline {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.28);
+  outline: none;
+  cursor: pointer;
+}
+
+.yt-timeline::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 2.5px solid var(--accent-white);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.yt-timeline::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.yt-timeline::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 2.5px solid var(--accent-white);
+  cursor: pointer;
+}
+
+.yt-time-display {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-white);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Flèches gauche et droite en plein écran */
+.lightbox-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 48px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--accent-red);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.lightbox-prev {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+.lightbox-arrow:hover {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+}
+
+/* HUD supérieur de la lightbox */
+.lightbox-hud {
+  position: fixed;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.lightbox-caption-box,
+.lightbox-counter-box {
+  padding: 6px 16px;
+  background: var(--pattern-accueil-dark);
+  border: 2.5px solid var(--accent-red);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+}
+
+.lightbox-caption-box span,
+.lightbox-counter-box span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--accent-red);
+}
+
+.lightbox-close-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  font-family: var(--font-hero-title);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.lightbox-close-btn:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 4px 4px 0 var(--accent-red);
+}
+
+/* ==========================================================================
+   SECTION 3 : CONTACT (Fond bg_contact.png en mosaïque animée gauche -> droite)
+   ========================================================================== */
+@keyframes contactBgPanRight {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 512px 0px;
+  }
+}
+
+.section-contact {
+  min-height: auto;
+  padding: 76px 5vw 96px;
+  background: var(--pattern-contact);
+  background-repeat: repeat;
+  animation: contactBgPanRight 22s linear infinite;
+  display: flex;
+  align-items: center;
+}
+
+/* Voile sombre léger + trame halftone de points jaunes sur le fond de Contact */
+.section-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.72) 0%, rgba(17, 17, 17, 0.85) 100%),
+    radial-gradient(rgba(212, 255, 0, 0.16) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 14px 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.contact-header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 4px solid var(--accent-red);
+  padding-bottom: 14px;
+  overflow: visible;
+}
+
+.contact-header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-header .section-title {
+  margin-bottom: 0;
+}
+
+/* Élément salutation collé à la ligne du titre CONTACT, placé entre le centre et la droite */
+.contact-salutation-img {
+  position: absolute;
+  bottom: 0;
+  right: 18%;
+  height: clamp(86px, 11vw, 138px);
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 2;
+  filter: none;
+}
+
+/* Grille 2 colonnes desktop */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+/* --- Colonne Gauche : Bio (3 lignes max) + Logiciels en étiquettes sans blocs --- */
+.contact-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.contact-bio-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.contact-bio {
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--accent-white);
+  padding-left: 18px;
+  border-left: 5px solid var(--accent-red);
+}
+
+.contact-software-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-sublabel {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  text-shadow: 2px 2px 0 var(--bg-dark);
+}
+
+/* Étiquettes libres sans blocs / sans boîtes autour */
+.contact-software-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.software-tag-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 0;
+  background: transparent;
+  border: none;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
+}
+
+.software-tag-free:hover {
+  transform: translateY(-3px) rotate(-2deg);
+  color: var(--accent-red);
+}
+
+.software-tag-free img {
+  height: 30px;
+  width: auto;
+  max-width: 34px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(2px 2px 0 var(--bg-dark));
+}
+
+.software-tag-free span {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: inherit;
+}
+
+/* --- Colonne Droite : CV PDF + E-mail cliquable + ArtStation & LinkedIn --- */
+.contact-col-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.contact-primary-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+}
+
+.contact-buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Bouton télécharger mon CV (Rouge dominant + ombre jaune) */
+.contact-btn-cv {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 7px;
+  transform: rotate(-1.2deg);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contact-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-btn-cv:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 6px 6px 0 var(--accent-red);
+  transform: rotate(1.2deg) scale(1.04);
+}
+
+/* Bouton PLUS SUR MOI */
+.contact-btn-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  background: var(--pattern-accueil-dark);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 7px;
+  transform: rotate(1.2deg);
+  box-shadow: 5px 5px 0 var(--accent-red);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contact-btn-more:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 6px 6px 0 var(--accent-red);
+  transform: rotate(-1.2deg) scale(1.04);
+}
+
+/* E-mail cliquable (texte #bc002c dans un cadre bg_acceuil.png) */
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--pattern-accueil-dark);
+  border: 3px solid var(--accent-red);
+  border-radius: 6px;
+  transform: rotate(1deg);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contact-email-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-red);
+}
+
+.contact-email-link:hover {
+  border-color: var(--accent-white);
+  box-shadow: 5px 5px 0 var(--accent-red);
+  transform: rotate(-1deg) scale(1.03);
+}
+
+/* Liens ArtStation & LinkedIn en dessous */
+.contact-socials-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.social-action-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: var(--bg-panel);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  transform: rotate(-1deg);
+  box-shadow: 4px 4px 0 var(--accent-red);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.social-action-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-action-inner img {
+  height: 24px;
+  width: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.social-action-link:hover {
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 5px 5px 0 var(--jsr-lime);
+  transform: rotate(1.5deg) scale(1.04);
+}
+
+/* ==========================================================================
+   MODALE OVERLAY "PLUS SUR MOI" (Même fond animé + trame que Contact)
+   ========================================================================== */
+.about-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.about-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.about-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(3px);
+}
+
+.about-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(1140px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 46px 40px 40px;
+  background: var(--pattern-contact);
+  background-repeat: repeat;
+  animation: contactBgPanRight 22s linear infinite;
+  border: 4px solid var(--bg-dark);
+  outline: 3px solid var(--accent-white);
+  border-radius: 12px;
+  box-shadow: 12px 12px 0 var(--bg-dark), 16px 16px 0 var(--accent-red);
+  transform: scale(0.94) translateY(14px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-modal.is-open .about-modal-card {
+  transform: scale(1) translateY(0);
+}
+
+/* Voile sombre + trame halftone identique à la section Contact */
+.about-modal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.72) 0%, rgba(17, 17, 17, 0.85) 100%),
+    radial-gradient(rgba(212, 255, 0, 0.16) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 14px 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-red);
+  color: var(--accent-white);
+  border: 3px solid var(--accent-white);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+  font-family: var(--font-hero-title);
+  font-size: 1.7rem;
+  line-height: 1;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.about-modal-close:hover {
+  background: var(--jsr-lime);
+  color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  box-shadow: 4px 4px 0 var(--accent-red);
+}
+
+.about-modal-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.about-modal-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.about-modal-title {
+  font-family: var(--font-hero-title);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--accent-white);
+  -webkit-text-stroke: 2px var(--bg-dark);
+  paint-order: stroke fill;
+  transform: rotate(-1.2deg);
+  text-shadow:
+    4px 4px 0 var(--bg-dark),
+    8px 8px 0 var(--accent-red);
+}
+
+.about-modal-box {
+  width: 100%;
+  background: rgba(17, 17, 17, 0.94);
+  border: 3px solid var(--bg-dark);
+  outline: 2.5px solid var(--accent-white);
+  border-radius: 8px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 8px 8px 0 var(--bg-dark), 12px 12px 0 var(--accent-red);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--accent-white);
+}
+
+.about-modal-image-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-modal-image-frame {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--bg-panel);
+  border: 4px solid var(--bg-dark);
+  outline: 3px solid var(--accent-white);
+  border-radius: 10px;
+  box-shadow: 10px 10px 0 var(--bg-dark), 14px 14px 0 var(--accent-red);
+  overflow: hidden;
+  transform: rotate(1.5deg);
+}
+
+.about-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Gros titres de sections ("GALERIE", "CONTACT") en Changa One style Graffiti JSR Rouge (sans jaune) */
+.section-title {
+  font-family: var(--font-hero-title);
+  font-size: clamp(2.9rem, 6.8vw, 5rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 12px;
+  color: var(--accent-white);
+  -webkit-text-stroke: 2px var(--bg-dark);
+  paint-order: stroke fill;
+  transform: rotate(-1.2deg);
+  text-shadow:
+    4px 4px 0 var(--bg-dark),
+    8px 8px 0 var(--accent-red);
+}
+
+/* ==========================================================================
+   RESPONSIVE (Tablette & Téléphone)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .brand-firstname {
+    font-size: 1.15rem;
+  }
+  .brand-lastname {
+    font-size: 0.68rem;
+  }
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  .hero-silhouette-cutout {
+    right: 0;
+    height: 78%;
+    opacity: 0.72;
+  }
+  .project-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .contact-salutation-img {
+    right: 8%;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .header-inner {
+    padding: 0 14px;
+    gap: 8px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .brand-logo {
+    height: 44px;
+  }
+
+  .audio-btn {
+    padding: 7px 12px;
+  }
+
+  .jsr-radio-label {
+    font-size: 0.8rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Panneau Menu Mobile replié sur la DROITE de l'écran */
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    left: auto;
+    width: min(290px, 82vw);
+    height: calc(100vh - var(--header-height));
+    background-color: var(--bg-dark);
+    border-left: 4px solid var(--accent-red);
+    border-bottom: 4px solid var(--accent-red);
+    padding: 28px 24px;
+    transform: translateX(105%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.28s;
+    z-index: 999;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.85);
+  }
+
+  .main-nav.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    padding: 14px 18px;
+    font-size: 1.15rem;
+  }
+
+  /* Ajustements Section Accueil sur téléphone */
+  .section-accueil {
+    padding: 20px 18px;
+    align-items: center;
+  }
+
+  .hero-silhouette-cutout {
+    display: none !important;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero-lastname {
+    font-size: clamp(1.05rem, 4.4vw, 1.9rem);
+  }
+
+  .hero-pitch {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .hero-cta {
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+
+  /* Ajustements Section Galerie sur mobile : Titre du projet AVANT le carrousel */
+  .section-galerie {
+    padding: 0 0 64px;
+  }
+
+  .galerie-banner {
+    padding: 28px 16px 32px;
+    margin-bottom: 40px;
+  }
+
+  .projects-stack {
+    padding: 0 16px;
+    gap: 48px;
+  }
+
+  .project-block {
+    gap: 48px;
+  }
+
+  .project-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "title"
+      "media"
+      "text";
+    gap: 20px;
+  }
+
+  .project-block .project-media-column {
+    transform: translateX(-50px);
+  }
+
+  .project-block .project-title-wrap,
+  .project-block .project-text-column {
+    transform: translateX(50px);
+  }
+
+  .project-block.is-revealed .project-media-column,
+  .project-block.is-revealed .project-title-wrap,
+  .project-block.is-revealed .project-text-column {
+    transform: none;
+  }
+
+  .project-media-sticky {
+    position: relative;
+    top: 0;
+  }
+
+  /* Section Contact sur 1 seule colonne sur téléphone */
+  .section-contact {
+    padding: 56px 16px 72px;
+  }
+
+  .contact-salutation-img {
+    right: 2%;
+    height: 76px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-btn-cv,
+  .contact-btn-more,
+  .contact-email-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-modal {
+    padding: 14px;
+  }
+
+  .about-modal-card {
+    padding: 54px 20px 26px;
+  }
+
+  .about-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Sur téléphone, l'image s'affiche AVANT le "QUI SUIS-JE" */
+  .about-modal-image-col {
+    order: -1;
+  }
+
+  .about-modal-image-frame {
+    max-width: 260px;
+    transform: rotate(0deg);
+  }
+
+  .lightbox-arrow {
+    width: 38px;
+    height: 46px;
+  }
+
+  .lightbox-prev {
+    left: 10px;
+  }
+
+  .lightbox-lens-slider-wrap {
+    padding: 8px 6px;
+  }
+
+  .lightbox-lens-slider {
+    height: 130px;
+  }
+
+  .lightbox-next {
+    right: 10px;
+  }
+
+  .wireframe-lens-ring {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Slider vertical de taille de loupe sur la droite en plein écran */
+.lightbox-lens-slider-wrap {
+  position: fixed;
+  left: auto;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 8px;
+  background: rgba(17, 17, 17, 0.94);
+  border: 3px solid var(--accent-white);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--accent-red);
+}
+
+.lens-slider-icon {
+  font-family: var(--font-hero-title);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--accent-red);
+  pointer-events: none;
+}
+
+.lightbox-lens-slider {
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 18px;
+  height: 170px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lightbox-lens-slider::-webkit-slider-runnable-track {
+  width: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.lightbox-lens-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 2.5px solid var(--accent-white);
+  margin-left: -6px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.lightbox-lens-slider::-webkit-slider-thumb:hover {
+  background: var(--jsr-lime);
+  border-color: var(--bg-dark);
+  transform: scale(1.2);
+}
+
+.lightbox-lens-slider::-moz-range-track {
+  width: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.lightbox-lens-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 2.5px solid var(--accent-white);
+  cursor: pointer;
+}

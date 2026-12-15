@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thomas BOUCAUD JOSEPH-MATHURIN | 3D Artist Generalist</title>
+  <!-- Google Fonts (Changa One + Carter One pour les titres + Changa pour le texte) avec polices système de secours -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Changa+One:ital@0;1&family=Changa:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Feuille de style principale (chemin relatif uniquement) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Curseur personnalisé bombonne de spray / tag et sa traînée peinture -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
+
+  <!-- Piste audio d'ambiance locale (boucle fluide gérée en JS) -->
+  <audio id="bg-music" src="media/Humming_The_Bassline.mp3" preload="auto"></audio>
+
+  <!-- Header fixe : Logo + Nom à gauche, Pirate Radio JSR au centre, Navigation à droite -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      
+      <!-- Identité (Logo brut sans cadre + Prénom sur ligne 1, Nom complet sur ligne 2) -->
+      <a href="#accueil" class="brand" aria-label="Retour à l'accueil">
+        <img src="media/icon/logo_nowshad.png" alt="Logo Thomas BOUCAUD JOSEPH-MATHURIN" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <span class="logo-fallback" style="display: none;">TB</span>
+        <div class="brand-text">
+          <span class="brand-firstname">THOMAS</span>
+          <span class="brand-lastname">BOUCAUD JOSEPH-MATHURIN</span>
+        </div>
+      </a>
+
+      <!-- Contrôle Audio style Pirate Radio JSR (Note + Play/Pause + Égaliseur + FM Tag) -->
+      <div class="audio-wrapper">
+        <button type="button" id="audio-toggle" class="audio-btn" aria-pressed="false" aria-label="Lancer ou mettre en pause la musique">
+          <span class="audio-btn-content">
+            <!-- Icône Note de musique SVG -->
+            <svg class="icon-note" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <!-- Mini égaliseur JSR -->
+            <span class="jsr-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="jsr-radio-label">JSR // FM</span>
+            <!-- Icône Play SVG -->
+            <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Icône Pause SVG -->
+            <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Bouton Menu Mobile -->
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span class="menu-text">MENU</span>
+        <span class="menu-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <!-- Navigation principale (panneau replié à droite sur mobile) -->
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#accueil" class="nav-link active" data-section="accueil"><span>01</span> ACCUEIL</a></li>
+          <li><a href="#galerie" class="nav-link" data-section="galerie"><span>02</span> GALERIE</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact"><span>03</span> CONTACT</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main>
+    <!-- ======================================================================
+         SECTION 1 : ACCUEIL (Vidéo Demoreel en fond plein écran + style JSR)
+         ====================================================================== -->
+    <section id="accueil" class="page-section section-accueil" aria-label="Accueil">
+      
+      <!-- Vidéo Demoreel en arrière-plan plein écran de la section -->
+      <video class="hero-video" src="media/demoreel.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <!-- Voile sombre + trame halftone points jaunes manga/graffiti -->
+      <div class="hero-video-overlay" aria-hidden="true"></div>
+
+      <!-- Éclaboussure / Tache graffiti vectorielle en arrière-plan -->
+      <svg class="jsr-bg-splatter hero-splatter" viewBox="0 0 320 320" aria-hidden="true">
+        <path d="M168 22c24 4 32 38 54 34 22-4 38-34 56-18 18 16-8 44 8 62 16 18 46 12 42 36-4 24-36 22-36 46 0 24 34 38 18 58-16 20-44-2-64 12-20 14-14 48-40 48-26 0-24-34-48-42-24-8-52 18-68-4-16-22 14-46 6-70-8-24-44-24-42-50 2-26 38-18 52-38 14-20-6-52 16-64 22-12 32 22 46 22z"/>
+        <circle cx="34" cy="72" r="14"/>
+        <circle cx="288" cy="264" r="18"/>
+        <circle cx="52" cy="252" r="10"/>
+      </svg>
+
+      <!-- Découpe graphique "silhouette1" à droite avec contour sticker cel-shading -->
+      <div class="hero-silhouette-cutout" aria-hidden="true">
+        <img src="media/silhouette1.png" alt="" class="hero-silhouette-img" onerror="this.parentElement.style.display='none';">
+      </div>
+
+      <!-- Contenu éditorial libre (sans cadre autour, esthétique sticker / tag Shibuya) -->
+      <div class="hero-content">
+        <div class="hero-badge">★ STAGE &amp; ALTERNANCE // GAME ART ★</div>
+
+        <h1 class="hero-title">
+          <span class="hero-firstname">THOMAS</span>
+          <span class="hero-lastname">BOUCAUD JOSEPH-MATHURIN</span>
+        </h1>
+
+        <p class="hero-role">
+          <span>3D Artist Generalist</span>
+        </p>
+
+        <p class="hero-pitch">
+          En fin de cursus Game Art, je conçois des environnements, des props et des personnages stylisés ou semi-réaliste pensés pour le temps réel et l'identité visuelle des jeux vidéo !
+        </p>
+
+        <div class="hero-actions">
+          <a href="#galerie" class="hero-cta hero-cta-primary">VOIR MES PROJETS</a>
+          <a href="#contact" class="hero-cta hero-cta-secondary">ME CONTACTER</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Séparateur trait moyen #FFFFFF + losange central 45° (rouge + contours blanc/#111111/jaune) -->
+    <div class="section-diamond-divider" aria-hidden="true">
+      <span class="divider-diamond"></span>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 2 : GALERIE (Fond mosaïque statique + Bandeau pleine largeur)
+         ====================================================================== -->
+    <section id="galerie" class="page-section section-galerie" aria-label="Galerie">
+      
+      <!-- Bandeau pleine largeur pour le titre Galerie (fond media/BG/bg_header.png en mosaïque) -->
+      <header class="galerie-banner">
+        <div class="galerie-banner-inner">
+          <div class="jsr-tape-strip" aria-hidden="true">GRAFFITI // 3D SHOWCASE // WIREFRAME INSPECTOR</div>
+          <h2 class="section-title" data-text="GALERIE">GALERIE</h2>
+          <p class="galerie-intro">
+            Envie de jeter un coup d'oeil de plus près ? Cliquez sur une image ou une vidéo pour l'ouvrir en plein écran et voir le wireframe !
+          </p>
+        </div>
+      </header>
+
+      <!-- Liste verticale des projets (placés l'un sous l'autre) -->
+      <div class="projects-stack">
+
+        <!-- ==================================================================
+             DÉBUT DU PROJET : PROJET A (Dupliquer ce bloc pour ajouter un projet)
+             ================================================================== -->
+        <article class="project-block" data-project="projet-a">
+          <div class="project-layout">
+
+            <!-- TITRE DU PROJET (placé en 1er sur mobile, en haut à gauche sur desktop) -->
+            <div class="project-title-wrap">
+              <span class="project-tag-number">TAG #01</span>
+              <h3 class="project-title">PROJET A</h3>
+            </div>
+
+            <!-- COLONNE GAUCHE : Description du projet + Logiciels utilisés -->
+            <div class="project-text-column">
+
+              <!-- Bloc unique : DESCRIPTION DU PROJET (supporte les paragraphes et les listes à puces avec "-") -->
+              <div class="project-chapter">
+                <h4 class="project-chapter-title"><span>DESCRIPTION DU PROJET</span></h4>
+                <div class="project-description">
+                  <p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                  <ul class="project-bullet-list">
+                    <li>Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis.</li>
+                    <li>Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa</li>
+                    <li>nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Bloc : MON RÔLE (supporte aussi les paragraphes et les listes à puces avec "-") -->
+              <div class="project-chapter">
+                <h4 class="project-chapter-title"><span>MON RÔLE</span></h4>
+                <div class="project-description">
+                  <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat.</p>
+                </div>
+              </div>
+
+              <!-- Encadré Logiciels utilisés (icônes brutes sans cadre individuel) -->
+              <div class="project-software-box">
+                <span class="software-box-title">LOGICIELS UTILISÉS</span>
+                <div class="software-icons-row">
+                  <img src="media/icon/photoshop.png" alt="Photoshop" title="Adobe Photoshop" class="software-icon-raw">
+                  <img src="media/icon/maya.png" alt="Maya" title="Autodesk Maya" class="software-icon-raw">
+                </div>
+              </div>
+            </div>
+
+            <!-- COLONNE DROITE : Carrousel d'images/vidéos fixe (sticky) -->
+            <div class="project-media-column">
+              <div class="project-media-sticky">
+                <div class="carousel-card" data-carousel>
+                  
+                  <!-- Zone d'affichage des médias du carrousel -->
+                  <div class="carousel-viewport">
+                    
+                    <!-- Slide 1 : media/Projet_Test/01rendu.mp4 + 01wireframe.png -->
+                    <figure class="carousel-slide is-active"
+                            data-render-type="video"
+                            data-render="media/Projet_Test/01rendu.mp4"
+                            data-wireframe-type="image"
+                            data-wireframe="media/Projet_Test/01wireframe.png"
+                            data-wireframe-label="WIREFRAME"
+                            data-caption="Projet A — Vue 01">
+                      <video src="media/Projet_Test/01rendu.mp4" class="carousel-media" autoplay loop muted playsinline preload="metadata"></video>
+                    </figure>
+
+                    <!-- Slide 2 : media/Projet_Test/02rendu.png + 02wireframe.png -->
+                    <figure class="carousel-slide"
+                            data-render-type="image"
+                            data-render="media/Projet_Test/02rendu.png"
+                            data-wireframe-type="image"
+                            data-wireframe="media/Projet_Test/02wireframe.png"
+                            data-wireframe-label="WIREFRAME"
+                            data-caption="Projet A — Vue 02">
+                      <img src="media/Projet_Test/02rendu.png" alt="Projet A - Rendu 02" class="carousel-media">
+                    </figure>
+
+                    <!-- Conteneur effet changement de chaîne TV / Glitch lors du changement d'image -->
+                    <div class="tv-glitch-overlay" aria-hidden="true"></div>
+
+                    <!-- Petite flèche gauche -->
+                    <button type="button" class="carousel-arrow carousel-prev" aria-label="Image précédente">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                      </svg>
+                    </button>
+
+                    <!-- Petite flèche droite -->
+                    <button type="button" class="carousel-arrow carousel-next" aria-label="Image suivante">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                      </svg>
+                    </button>
+
+                  </div>
+
+                  <!-- Barre inférieure du carrousel : compteur + pastilles -->
+                  <div class="carousel-footer">
+                    <div class="carousel-counter-badge">
+                      <span data-carousel-counter>01 / 02</span>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots>
+                      <button type="button" class="carousel-dot is-active" data-slide-to="0" aria-label="Afficher le média 1"></button>
+                      <button type="button" class="carousel-dot" data-slide-to="1" aria-label="Afficher le média 2"></button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Séparateur lignes de vitesse -->
+          <div class="speed-lines-divider" aria-hidden="true">
+            <span class="speed-line speed-line-1"></span>
+            <span class="speed-line speed-line-2"></span>
+            <span class="speed-line speed-line-3"></span>
+            <span class="speed-line speed-line-4"></span>
+            <span class="speed-line speed-line-5"></span>
+          </div>
+        </article>
+        <!-- ==================================================================
+             FIN DU PROJET : PROJET A
+             ================================================================== -->
+
+        <!-- ==================================================================
+             DÉBUT DU PROJET : PROJET B (Dupliquer ce bloc pour ajouter un projet)
+             ================================================================== -->
+        <article class="project-block" data-project="projet-b">
+          <div class="project-layout">
+
+            <!-- TITRE DU PROJET (placé en 1er sur mobile, en haut à gauche sur desktop) -->
+            <div class="project-title-wrap">
+              <span class="project-tag-number">TAG #02</span>
+              <h3 class="project-title">PROJET B</h3>
+            </div>
+
+            <!-- COLONNE GAUCHE : Description du projet + Logiciels utilisés -->
+            <div class="project-text-column">
+
+              <!-- Bloc unique : DESCRIPTION DU PROJET -->
+              <div class="project-chapter">
+                <h4 class="project-chapter-title"><span>DESCRIPTION DU PROJET</span></h4>
+                <p class="project-description">
+                  Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+                </p>
+              </div>
+
+              <!-- Bloc : MON RÔLE (supporte aussi les paragraphes et les listes à puces avec "-") -->
+              <div class="project-chapter">
+                <h4 class="project-chapter-title"><span>MON RÔLE</span></h4>
+                <div class="project-description">
+                  <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat.</p>
+                </div>
+              </div>
+
+              <!-- Encadré Logiciels utilisés (icônes brutes sans cadre individuel) -->
+              <div class="project-software-box">
+                <span class="software-box-title">LOGICIELS UTILISÉS</span>
+                <div class="software-icons-row">
+                  <img src="media/icon/maya.png" alt="Maya" title="Autodesk Maya" class="software-icon-raw">
+                  <img src="media/icon/photoshop.png" alt="Photoshop" title="Adobe Photoshop" class="software-icon-raw">
+                  <img src="media/icon/substance_painter.png" alt="Substance Painter" title="Substance Painter" class="software-icon-raw">
+                  <img src="media/icon/zbrush.png" alt="ZBrush" title="ZBrush" class="software-icon-raw">
+                  <img src="media/icon/blender.png" alt="Blender" title="Blender" class="software-icon-raw">
+                </div>
+              </div>
+            </div>
+
+            <!-- COLONNE DROITE : Carrousel d'images/vidéos fixe (sticky) -->
+            <div class="project-media-column">
+              <div class="project-media-sticky">
+                <div class="carousel-card" data-carousel>
+                  
+                  <!-- Zone d'affichage des médias du carrousel -->
+                  <div class="carousel-viewport">
+                    
+                    <!-- Slide 1 : media/Projet_Test/03rendu.mp4 + 03wireframe.mp4 -->
+                    <figure class="carousel-slide is-active"
+                            data-render-type="video"
+                            data-render="media/Projet_Test/03rendu.mp4"
+                            data-wireframe-type="video"
+                            data-wireframe="media/Projet_Test/03wireframe.mp4"
+                            data-wireframe-label="WIREFRAME"
+                            data-caption="Projet B — Vue 01">
+                      <video src="media/Projet_Test/03rendu.mp4" class="carousel-media" autoplay loop muted playsinline preload="metadata"></video>
+                    </figure>
+
+                    <!-- Slide 2 : media/Projet_Test/02rendu.png + 02wireframe.png -->
+                    <figure class="carousel-slide"
+                            data-render-type="image"
+                            data-render="media/Projet_Test/02rendu.png"
+                            data-wireframe-type="image"
+                            data-wireframe="media/Projet_Test/02wireframe.png"
+                            data-wireframe-label="WIREFRAME"
+                            data-caption="Projet B — Vue 02">
+                      <img src="media/Projet_Test/02rendu.png" alt="Projet B - Rendu 02" class="carousel-media">
+                    </figure>
+
+                    <!-- Conteneur effet changement de chaîne TV / Glitch lors du changement d'image -->
+                    <div class="tv-glitch-overlay" aria-hidden="true"></div>
+
+                    <!-- Petite flèche gauche -->
+                    <button type="button" class="carousel-arrow carousel-prev" aria-label="Image précédente">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                      </svg>
+                    </button>
+
+                    <!-- Petite flèche droite -->
+                    <button type="button" class="carousel-arrow carousel-next" aria-label="Image suivante">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                      </svg>
+                    </button>
+
+                  </div>
+
+                  <!-- Barre inférieure du carrousel : compteur + pastilles -->
+                  <div class="carousel-footer">
+                    <div class="carousel-counter-badge">
+                      <span data-carousel-counter>01 / 02</span>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots>
+                      <button type="button" class="carousel-dot is-active" data-slide-to="0" aria-label="Afficher le média 1"></button>
+                      <button type="button" class="carousel-dot" data-slide-to="1" aria-label="Afficher le média 2"></button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Séparateur lignes de vitesse -->
+          <div class="speed-lines-divider" aria-hidden="true">
+            <span class="speed-line speed-line-1"></span>
+            <span class="speed-line speed-line-2"></span>
+            <span class="speed-line speed-line-3"></span>
+            <span class="speed-line speed-line-4"></span>
+            <span class="speed-line speed-line-5"></span>
+          </div>
+        </article>
+        <!-- ==================================================================
+             FIN DU PROJET : PROJET B
+             ================================================================== -->
+
+      </div>
+    </section>
+
+    <!-- Séparateur trait moyen #FFFFFF + losange central 45° (rouge + contours blanc/#111111/jaune) -->
+    <div class="section-diamond-divider" aria-hidden="true">
+      <span class="divider-diamond"></span>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 3 : CONTACT (2 colonnes sur desktop, 1 colonne sur téléphone)
+         ====================================================================== -->
+    <section id="contact" class="page-section section-contact" aria-label="Contact">
+      <div class="contact-container">
+        
+        <header class="contact-header">
+          <div class="contact-header-main">
+            <div class="jsr-tape-strip" aria-hidden="true">RECRUTEMENT // SHIBUYA-CHO FREQUENCY</div>
+            <h2 class="section-title" data-text="CONTACT">CONTACT</h2>
+          </div>
+          <!-- Image salutation collée sur la ligne du titre CONTACT, entre le centre et la droite -->
+          <img src="media/contact_salutation.png" alt="Salutation" class="contact-salutation-img" onerror="this.style.display='none';">
+        </header>
+
+        <div class="contact-grid">
+          
+          <!-- COLONNE GAUCHE : Présentation + Bouton Plus sur moi + Icônes logiciels brutes avec infobulle au survol -->
+          <div class="contact-col-left">
+            <div class="contact-bio-group">
+              <p class="contact-bio">
+                Je suis Thomas Boucaud Joseph-Mathurin, 3D Artist Generalist spécialisé en modélisation, texturing et rendu temps réel. Passionné par la direction artistique de jeux vidéo, je recherche un stage, une alternance ou un premier emploi.
+              </p>
+
+              <button type="button" id="about-modal-open" class="contact-btn-more" aria-haspopup="dialog" aria-controls="about-modal">
+                <span class="contact-btn-inner">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                  </svg>
+                  <span>PLUS SUR MOI</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="contact-software-section">
+              <span class="contact-sublabel">LOGICIELS MAÎTRISÉS</span>
+              <div class="software-icons-row">
+                <img src="media/icon/photoshop.png" alt="Photoshop" title="Adobe Photoshop" class="software-icon-raw">
+                <img src="media/icon/figma.png" alt="Figma" title="Figma" class="software-icon-raw">
+                <img src="media/icon/maya.png" alt="Maya" title="Autodesk Maya" class="software-icon-raw">
+                <img src="media/icon/blender.png" alt="Blender" title="Blender" class="software-icon-raw">
+                <img src="media/icon/zbrush.png" alt="ZBrush" title="ZBrush" class="software-icon-raw">
+                <img src="media/icon/substance_painter.png" alt="Substance Painter" title="Substance Painter" class="software-icon-raw">
+                <img src="media/icon/substance_designer.png" alt="Substance Designer" title="Substance Designer" class="software-icon-raw">
+                <img src="media/icon/unreal_engine_5.png" alt="Unreal Engine 5" title="Unreal Engine 5" class="software-icon-raw">
+              </div>
+            </div>
+          </div>
+
+          <!-- COLONNE DROITE : Bouton CV + E-mail cliquable + ArtStation & LinkedIn -->
+          <div class="contact-col-right">
+            
+            <div class="contact-primary-actions">
+              <a href="media/CV_Thomas_BOUCAUD.pdf" download="CV_Thomas_BOUCAUD.pdf" class="contact-btn-cv">
+                <span class="contact-btn-inner">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                  </svg>
+                  <span>TÉLÉCHARGER MON CV (PDF)</span>
+                </span>
+              </a>
+
+              <a href="mailto:bthomasjm@gmail.com" class="contact-email-link">
+                <span class="contact-email-inner">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                  <span>bthomasjm@gmail.com</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-socials-group">
+              <span class="contact-sublabel">RÉSEAUX &amp; PORTFOLIO</span>
+              <div class="contact-social-links">
+                <a href="https://www.artstation.com/fire_nowshad" target="_blank" rel="noopener noreferrer" class="social-action-link">
+                  <span class="social-action-inner">
+                    <img src="media/icon/artstation.png" alt="ArtStation">
+                    <span>ARTSTATION</span>
+                  </span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/thomas-boucaud-joseph-mathurin-59374132b/" target="_blank" rel="noopener noreferrer" class="social-action-link">
+                  <span class="social-action-inner">
+                    <img src="media/icon/linkedin.png" alt="LinkedIn">
+                    <span>LINKEDIN</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODALE OVERLAY "PLUS SUR MOI" (Même fond que la section Contact)
+       ======================================================================== -->
+  <div class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="about-modal-title">
+    <div class="about-modal-backdrop" id="about-modal-backdrop"></div>
+
+    <div class="about-modal-card">
+      <button type="button" class="about-modal-close" id="about-modal-close" aria-label="Fermer la fenêtre Plus sur moi">
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="about-modal-grid">
+        <!-- Colonne 1 (desktop) : Titre "QUI SUIS-JE" + bloc Lorem ipsum -->
+        <div class="about-modal-text-col">
+          <div class="jsr-tape-strip" aria-hidden="true">PROFIL // SHIBUYA-CHO ARCHIVES</div>
+          <h3 class="about-modal-title" id="about-modal-title">QUI SUIS-JE</h3>
+          <div class="about-modal-box">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat.
+            </p>
+            <p>
+              Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales.
+            </p>
+          </div>
+        </div>
+
+        <!-- Colonne 2 (desktop) / Affichée en 1er sur mobile : Image personnelle -->
+        <div class="about-modal-image-col">
+          <div class="about-modal-image-frame">
+            <img src="media/image_personel.png" alt="Thomas Boucaud Joseph-Mathurin" class="about-modal-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODALE PLEIN ÉCRAN AVEC LOUPE WIREFRAME + CONTRÔLES VIDÉO YOUTUBE-LIKE
+       ======================================================================== -->
+  <div class="lightbox-modal" id="wireframe-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Inspection plein écran et wireframe">
+    <div class="lightbox-stage" id="lightbox-stage">
+      <!-- Image ou Vidéo de rendu de base -->
+      <img src="" alt="Rendu plein écran" class="lightbox-media-render" id="lightbox-render-img">
+      <video src="" class="lightbox-media-render" id="lightbox-render-video" autoplay loop muted playsinline style="display: none;"></video>
+
+      <!-- Image ou Vidéo wireframe révélée à travers un cercle centré sur la souris -->
+      <img src="" alt="Maillage wireframe plein écran" class="lightbox-media-wireframe" id="lightbox-wireframe-img">
+      <video src="" class="lightbox-media-wireframe" id="lightbox-wireframe-video" autoplay loop muted playsinline style="display: none;"></video>
+
+      <!-- Conteneur effet changement de chaîne TV / Glitch en plein écran -->
+      <div class="tv-glitch-overlay lightbox-glitch" id="lightbox-glitch" aria-hidden="true"></div>
+
+      <!-- Anneau visuel autour du cercle wireframe -->
+      <div class="wireframe-lens-ring" id="wireframe-lens-ring" aria-hidden="true">
+        <span class="wireframe-lens-tag" id="wireframe-lens-tag">WIREFRAME</span>
+      </div>
+    </div>
+
+    <!-- Barre de contrôle vidéo style YouTube (visible uniquement quand une vidéo est affichée) -->
+    <div class="lightbox-video-controls" id="lightbox-video-controls" style="display: none;">
+      <button type="button" class="yt-play-btn" id="yt-play-toggle" aria-label="Lecture ou Pause">
+        <svg class="yt-icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg class="yt-icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" style="display: none;">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </button>
+
+      <div class="yt-timeline-wrapper" id="yt-timeline-wrapper">
+        <input type="range" class="yt-timeline" id="yt-timeline" min="0" max="100" step="0.1" value="0" aria-label="Position dans la vidéo">
+      </div>
+
+      <span class="yt-time-display" id="yt-time-display">0:00 / 0:00</span>
+    </div>
+
+    <!-- Slider vertical à droite pour ajuster la taille de la loupe -->
+    <div class="lightbox-lens-slider-wrap" id="lightbox-lens-slider-wrap" title="Taille de la loupe">
+      <span class="lens-slider-icon" aria-hidden="true">+</span>
+      <input type="range" class="lightbox-lens-slider" id="lightbox-lens-slider" min="50" max="320" step="5" value="135" aria-label="Taille de la loupe">
+      <span class="lens-slider-icon" aria-hidden="true">-</span>
+    </div>
+
+    <!-- Flèches de navigation gauche / droite en plein écran -->
+    <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Image précédente">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Image suivante">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+      </svg>
+    </button>
+
+    <!-- Barre d'information & bouton fermer en haut -->
+    <div class="lightbox-hud">
+      <div class="lightbox-caption-box">
+        <span id="lightbox-caption">Inspection</span>
+      </div>
+      <div class="lightbox-counter-box">
+        <span id="lightbox-counter">01 / 02</span>
+      </div>
+      <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Fermer le plein écran">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script principal (sans module ES, compatible ouverture locale file://) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
