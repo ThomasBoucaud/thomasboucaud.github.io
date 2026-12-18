@@ -5,7 +5,24 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   /* ------------------------------------------------------------------------
-     1. LECTEUR AUDIO D'AMBIANCE (Humming_The_Bassline.mp3 — Boucle sans délai)
+     0. ANIMATION D'INTRODUCTION (~2s) : DISQUE VINYLE QUI TOURNE
+     ------------------------------------------------------------------------ */
+  var introOverlay = document.getElementById("jsr-intro-overlay");
+  if (introOverlay) {
+    document.body.classList.add("intro-lock");
+    window.setTimeout(function () {
+      introOverlay.classList.add("is-exiting");
+      document.body.classList.remove("intro-lock");
+      window.setTimeout(function () {
+        if (introOverlay && introOverlay.parentNode) {
+          introOverlay.parentNode.removeChild(introOverlay);
+        }
+      }, 480);
+    }, 1550);
+  }
+
+  /* ------------------------------------------------------------------------
+     1. LECTEUR AUDIO D'AMBIANCE (BGM.mp3 — Boucle sans délai)
      ------------------------------------------------------------------------ */
   var audioEl = document.getElementById("bg-music");
   var audioBtn = document.getElementById("audio-toggle");
@@ -547,6 +564,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("lightbox-open");
     document.body.classList.add("lightbox-open");
 
     if (lensSlider && customLensRadius === null) {
@@ -565,6 +583,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("lightbox-open");
     document.body.classList.remove("lightbox-open");
 
     if (lightboxRenderVideo) {
@@ -643,6 +662,32 @@ document.addEventListener("DOMContentLoaded", function () {
       customLensRadius = parseInt(lensSlider.value, 10);
       updateWireframeLens(lastPointerX, lastPointerY);
     });
+  }
+
+  /* Molette de la souris : bloquer le scroll de la page et redimensionner la loupe (synchronisé avec le slider) */
+  if (lightbox) {
+    lightbox.addEventListener(
+      "wheel",
+      function (e) {
+        if (!lightbox.classList.contains("is-open")) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        var minRadius = lensSlider ? parseInt(lensSlider.min, 10) : 50;
+        var maxRadius = lensSlider ? parseInt(lensSlider.max, 10) : 320;
+        var step = 15;
+        var current = getLensRadius();
+        var delta = e.deltaY < 0 ? step : -step;
+        var nextRadius = Math.max(minRadius, Math.min(maxRadius, current + delta));
+
+        customLensRadius = nextRadius;
+        if (lensSlider) {
+          lensSlider.value = String(nextRadius);
+        }
+        updateWireframeLens(lastPointerX, lastPointerY);
+      },
+      { passive: false }
+    );
   }
 
 
@@ -801,6 +846,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!aboutModal) return;
     aboutModal.classList.add("is-open");
     aboutModal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("about-modal-open");
     document.body.classList.add("about-modal-open");
   }
 
@@ -808,6 +854,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!aboutModal) return;
     aboutModal.classList.remove("is-open");
     aboutModal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("about-modal-open");
     document.body.classList.remove("about-modal-open");
   }
 

@@ -13,12 +13,31 @@
 </head>
 <body>
 
+  <!-- Animation d'introduction (~2s) : Disque vinyle Pirate Radio qui tourne et amène sur la page -->
+  <div class="jsr-intro-overlay" id="jsr-intro-overlay" aria-hidden="true">
+    <div class="jsr-intro-stage">
+      <div class="jsr-vinyl-wrap">
+        <div class="jsr-vinyl-disc">
+          <div class="jsr-vinyl-grooves"></div>
+          <div class="jsr-vinyl-sheen"></div>
+          <div class="jsr-vinyl-label">
+            <span class="jsr-vinyl-tag">JSR // FM</span>
+            <div class="jsr-vinyl-hole"></div>
+            <span class="jsr-vinyl-sub">3D ART</span>
+          </div>
+        </div>
+      </div>
+      <div class="jsr-intro-text">LOADING FREQUENCY...</div>
+    </div>
+  </div>
+
+
   <!-- Curseur personnalisé bombonne de spray / tag et sa traînée peinture -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <canvas id="cursor-trail" aria-hidden="true"></canvas>
 
   <!-- Piste audio d'ambiance locale (boucle fluide gérée en JS) -->
-  <audio id="bg-music" src="media/Humming_The_Bassline.mp3" preload="auto"></audio>
+  <audio id="bg-music" src="media/BGM.mp3" preload="auto"></audio>
 
   <!-- Header fixe : Logo + Nom à gauche, Pirate Radio JSR au centre, Navigation à droite -->
   <header class="site-header" id="site-header">
@@ -81,13 +100,13 @@
 
   <!-- Contenu principal -->
   <main>
-    <!-- ============================================================================================================================================================================================================================================================================
+    <!-- ======================================================================
          SECTION 1 : ACCUEIL (Vidéo Demoreel en fond plein écran + style JSR)
-         ============================================================================================================================================================================================================================================================================ -->
+         ====================================================================== -->
     <section id="accueil" class="page-section section-accueil" aria-label="Accueil">
       
       <!-- Vidéo Demoreel en arrière-plan plein écran de la section -->
-      <video class="hero-video" src="media/demoreel.webm" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="hero-video" src="media/demoreel.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
       <!-- Voile sombre + trame halftone points jaunes manga/graffiti -->
       <div class="hero-video-overlay" aria-hidden="true"></div>
 
@@ -139,7 +158,7 @@
          ====================================================================== -->
     <section id="galerie" class="page-section section-galerie" aria-label="Galerie">
       
-      <!-- Bandeau pleine largeur pour le titre Galerie (fond media/BG/bg_header.png en mosaïque) -->
+      <!-- Bandeau pleine largeur pour le titre Galerie (fond media/BG/bg_header.jpg en mosaïque) -->
       <header class="galerie-banner">
         <div class="galerie-banner-inner">
           <div class="jsr-tape-strip" aria-hidden="true">GRAFFITI // 3D SHOWCASE // WIREFRAME INSPECTOR</div>
@@ -641,11 +660,7 @@
        <!-- ======================================================================================================================================================================================================
              FIN DU PROJET : DAGUE - SERIES
             ====================================================================================================================================================================================================== -->
-			
-			
-						
-			
-			
+
 
       </div>
     </section>

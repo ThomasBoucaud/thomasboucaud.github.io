@@ -15,12 +15,12 @@
 
   /* Textures locales avec couleurs de secours */
   --pattern-red: var(--accent-red) url("../media/BG/bg_galerie.png") repeat;
-  --pattern-header: var(--bg-dark) url("../media/BG/bg_header.png") repeat;
+  --pattern-header: var(--bg-dark) url("../media/BG/bg_header.jpg") repeat;
   --pattern-accueil-dark: var(--bg-dark) url("../media/BG/bg_acceuil.png") center / cover no-repeat;
-  /* Fond du bandeau titre Galerie : media/BG/bg_header.png en mosaïque */
-  --pattern-galerie-banner: var(--bg-dark) url("../media/BG/bg_header.png") repeat;
-  /* Fond de la section Contact : media/BG/bg_contact.png en mosaïque animée */
-  --pattern-contact: var(--bg-dark) url("../media/BG/bg_contact.png") repeat;
+  /* Fond du bandeau titre Galerie : media/BG/bg_header.jpg en mosaïque */
+  --pattern-galerie-banner: var(--bg-dark) url("../media/BG/bg_header.jpg") repeat;
+  /* Fond de la section Contact : media/BG/bg_contact.jpg en mosaïque animée */
+  --pattern-contact: var(--bg-dark) url("../media/BG/bg_contact.jpg") repeat;
 
   /* Polices : Changa One pour les gros titres graffiti, Carter One pour les tags/boutons, Changa pour le texte */
   --font-hero-title: 'Changa One', Impact, 'Arial Black', sans-serif;
@@ -56,9 +56,12 @@ body {
   overflow-x: clip;
 }
 
+html.lightbox-open,
+html.about-modal-open,
 body.lightbox-open,
 body.about-modal-open {
-  overflow: hidden;
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 a {
@@ -827,7 +830,7 @@ main {
   z-index: 0;
 }
 
-/* Cadre pleine largeur pour le titre Galerie (fond media/BG/bg_header.png en mosaïque animée) */
+/* Cadre pleine largeur pour le titre Galerie (fond media/BG/bg_header.jpg en mosaïque animée) */
 .galerie-banner {
   position: relative;
   z-index: 1;
@@ -1678,7 +1681,7 @@ main {
 }
 
 /* ==========================================================================
-   SECTION 3 : CONTACT (Fond bg_contact.png en mosaïque animée gauche -> droite)
+   SECTION 3 : CONTACT (Fond bg_contact.jpg en mosaïque animée gauche -> droite)
    ========================================================================== */
 @keyframes contactBgPanRight {
   0% {
@@ -2514,4 +2517,170 @@ main {
   background: var(--accent-red);
   border: 2.5px solid var(--accent-white);
   cursor: pointer;
+}
+
+/* ==========================================================================
+   ANIMATION D'INTRODUCTION (~2s) : DISQUE VINYLE PIRATE RADIO JSR
+   ========================================================================== */
+body.intro-lock {
+  overflow: hidden;
+}
+
+.jsr-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(rgba(188, 0, 44, 0.28) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
+}
+
+.jsr-intro-overlay.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.jsr-intro-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.jsr-intro-overlay.is-exiting .jsr-intro-stage {
+  transform: scale(1.65) rotate(12deg);
+}
+
+.jsr-vinyl-wrap {
+  position: relative;
+  width: min(240px, 62vw);
+  height: min(240px, 62vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(8px 8px 0 var(--accent-red)) drop-shadow(12px 12px 0 rgba(212, 255, 0, 0.9));
+}
+
+.jsr-vinyl-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #0e0e0e 0%, #1a1a1a 38%, #0a0a0a 70%, #161616 100%);
+  border: 4px solid var(--accent-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: jsrVinylSpinIn 1.85s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.jsr-vinyl-grooves {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0px,
+    transparent 4px,
+    rgba(255, 255, 255, 0.08) 5px,
+    transparent 6px
+  );
+  pointer-events: none;
+}
+
+.jsr-vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.16) 28deg,
+    transparent 60deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.12) 210deg,
+    transparent 245deg
+  );
+  pointer-events: none;
+}
+
+.jsr-vinyl-label {
+  position: relative;
+  z-index: 2;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: var(--accent-red);
+  border: 3px solid var(--accent-white);
+  box-shadow: 0 0 0 3px var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.jsr-vinyl-tag {
+  font-family: var(--font-hero-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-white);
+  line-height: 1;
+}
+
+.jsr-vinyl-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 2px solid var(--jsr-lime);
+}
+
+.jsr-vinyl-sub {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--jsr-lime);
+  line-height: 1;
+}
+
+.jsr-intro-text {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-white);
+  background: var(--accent-red);
+  border: 2.5px solid var(--accent-white);
+  padding: 5px 16px;
+  border-radius: 5px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--jsr-lime);
+}
+
+@keyframes jsrVinylSpinIn {
+  0% {
+    transform: rotate(0deg) scale(0.86);
+  }
+  18% {
+    transform: rotate(45deg) scale(1);
+  }
+  100% {
+    transform: rotate(1080deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsr-intro-overlay {
+    display: none !important;
+  }
 }
