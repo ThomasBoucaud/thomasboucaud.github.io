@@ -144,7 +144,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  window.addEventListener("scroll", updateScrollSpy, { passive: true });
+  var isScrollSpyTicking = false;
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!isScrollSpyTicking) {
+        isScrollSpyTicking = true;
+        requestAnimationFrame(function () {
+          updateScrollSpy();
+          isScrollSpyTicking = false;
+        });
+      }
+    },
+    { passive: true }
+  );
   updateScrollSpy();
 
   /* ------------------------------------------------------------------------
@@ -158,10 +171,17 @@ document.addEventListener("DOMContentLoaded", function () {
     var projectObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
+          var activeVideo = entry.target.querySelector(".carousel-slide.is-active video");
           if (entry.isIntersecting) {
             entry.target.classList.add("is-revealed");
+            if (activeVideo) {
+              activeVideo.play().catch(function () {});
+            }
           } else {
             entry.target.classList.remove("is-revealed");
+            if (activeVideo) {
+              activeVideo.pause();
+            }
           }
         });
       },
@@ -906,6 +926,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var mouseX = -100;
     var mouseY = -100;
     var isMouseActive = false;
+    var isTrailRunning = false;
 
     function resizeCanvas() {
       trailCanvas.width = window.innerWidth;
@@ -914,33 +935,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
-
-    window.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.left = mouseX + "px";
-      cursorDot.style.top = mouseY + "px";
-
-      if (!isMouseActive) {
-        isMouseActive = true;
-        cursorDot.classList.add("is-visible");
-      }
-
-      points.push({ x: mouseX, y: mouseY });
-      if (points.length > maxPoints) {
-        points.shift();
-      }
-    });
-
-    var interactiveElements = document.querySelectorAll("a, button, .carousel-slide");
-    interactiveElements.forEach(function (el) {
-      el.addEventListener("mouseenter", function () {
-        cursorDot.classList.add("is-hover");
-      });
-      el.addEventListener("mouseleave", function () {
-        cursorDot.classList.remove("is-hover");
-      });
-    });
 
     function animateTrail() {
       ctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
@@ -961,11 +955,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (points.length > 0) {
         points.shift();
+        requestAnimationFrame(animateTrail);
+      } else {
+        isTrailRunning = false;
       }
-
-      requestAnimationFrame(animateTrail);
     }
 
-    animateTrail();
+    window.addEventListener("mousemove", function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + "px";
+      cursorDot.style.top = mouseY + "px";
+
+      if (!isMouseActive) {
+        isMouseActive = true;
+        cursorDot.classList.add("is-visible");
+      }
+
+      points.push({ x: mouseX, y: mouseY });
+      if (points.length > maxPoints) {
+        points.shift();
+      }
+
+      if (!isTrailRunning) {
+        isTrailRunning = true;
+        requestAnimationFrame(animateTrail);
+      }
+    });
+
+    var interactiveElements = document.querySelectorAll("a, button, .carousel-slide");
+    interactiveElements.forEach(function (el) {
+      el.addEventListener("mouseenter", function () {
+        cursorDot.classList.add("is-hover");
+      });
+      el.addEventListener("mouseleave", function () {
+        cursorDot.classList.remove("is-hover");
+      });
+    });
   }
 });
