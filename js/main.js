@@ -329,14 +329,30 @@ document.addEventListener("DOMContentLoaded", function () {
     var rect = activeRenderEl.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
+    if (window.innerWidth <= 860) {
+      var sliderHeight = lensSliderWrap.offsetHeight || 40;
+      var controlsReserve = currentRenderIsVideo ? 86 : 24;
+      var desiredTop = rect.bottom + 14;
+      var maxTop = window.innerHeight - sliderHeight - controlsReserve;
+
+      lensSliderWrap.style.left = "50%";
+      lensSliderWrap.style.right = "auto";
+      lensSliderWrap.style.bottom = "auto";
+      lensSliderWrap.style.top = Math.min(desiredTop, maxTop) + "px";
+      lensSliderWrap.style.transform = "translateX(-50%)";
+      return;
+    }
+
     var sliderWidth = lensSliderWrap.offsetWidth || 40;
-    var nextBtnRightReserve = window.innerWidth <= 860 ? 54 : 76;
+    var nextBtnRightReserve = 76;
     var desiredLeft = rect.right + 12;
     var maxLeft = window.innerWidth - sliderWidth - nextBtnRightReserve;
 
     lensSliderWrap.style.right = "auto";
+    lensSliderWrap.style.bottom = "auto";
     lensSliderWrap.style.left = Math.max(12, Math.min(desiredLeft, maxLeft)) + "px";
     lensSliderWrap.style.top = (rect.top + rect.height / 2) + "px";
+    lensSliderWrap.style.transform = "translateY(-50%)";
   }
 
   function syncLensRingSize(radius) {

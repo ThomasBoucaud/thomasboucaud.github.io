@@ -161,7 +161,7 @@
       <!-- Bandeau pleine largeur pour le titre Galerie (fond media/BG/bg_header.jpg en mosaïque) -->
       <header class="galerie-banner">
         <div class="galerie-banner-inner">
-          <div class="jsr-tape-strip" aria-hidden="true">GRAFFITI // 3D SHOWCASE // WIREFRAME INSPECTOR</div>
+          <div class="jsr-tape-strip" aria-hidden="true">GRAFFITI // SHOWCASE</div>
           <h2 class="section-title" data-text="GALERIE">GALERIE</h2>
           <p class="galerie-intro">
             Envie de jeter un coup d'oeil de plus près ? Cliquez sur une image ou une vidéo pour l'ouvrir en plein écran et voir le wireframe !
@@ -661,7 +661,6 @@
              FIN DU PROJET : DAGUE - SERIES
             ====================================================================================================================================================================================================== -->
 
-
       </div>
     </section>
 
@@ -769,6 +768,9 @@
     </section>
   </main>
 
+  <!-- Footer fixe reprenant l'esthétique du header (sans boutons, nom ni logo) -->
+  <footer class="site-footer" aria-label="Pied de page"></footer>
+
   <!-- ========================================================================
        MODALE OVERLAY "PLUS SUR MOI" (Même fond que la section Contact)
        ======================================================================== -->
@@ -781,10 +783,14 @@
       </button>
 
       <div class="about-modal-grid">
-        <!-- Colonne 1 (desktop) : Titre "QUI SUIS-JE" + bloc Lorem ipsum -->
-        <div class="about-modal-text-col">
+        <!-- En-tête du bloc (placé au-dessus de l'image sur mobile, en haut à gauche sur desktop) -->
+        <div class="about-modal-header">
           <div class="jsr-tape-strip" aria-hidden="true">PROFIL // SHIBUYA-CHO ARCHIVES</div>
           <h3 class="about-modal-title" id="about-modal-title">QUI SUIS-JE</h3>
+        </div>
+
+        <!-- Colonne 1 (desktop) : bloc Lorem ipsum -->
+        <div class="about-modal-text-col">
           <div class="about-modal-box">
             <p>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat.
@@ -847,9 +853,9 @@
 
     <!-- Slider vertical à droite pour ajuster la taille de la loupe -->
     <div class="lightbox-lens-slider-wrap" id="lightbox-lens-slider-wrap" title="Taille de la loupe">
-      <span class="lens-slider-icon" aria-hidden="true">+</span>
+      <span class="lens-slider-icon lens-icon-plus" aria-hidden="true">+</span>
       <input type="range" class="lightbox-lens-slider" id="lightbox-lens-slider" min="50" max="320" step="5" value="135" aria-label="Taille de la loupe">
-      <span class="lens-slider-icon" aria-hidden="true">-</span>
+      <span class="lens-slider-icon lens-icon-minus" aria-hidden="true">-</span>
     </div>
 
     <!-- Flèches de navigation gauche / droite en plein écran -->
